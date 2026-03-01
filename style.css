@@ -1,0 +1,76 @@
+* {
+  box-sizing: border-box;
+  touch-action: manipulation;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, Arial, sans-serif;
+  background: #000;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* Screens */
+.screen {
+  display: none;
+  min-height: 100svh;
+  padding: env(safe-area-inset-top) 20px env(safe-area-inset-bottom);
+}
+
+.screen.active {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+  animation: fade 0.3s ease;
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Buttons */
+button {
+  width: 100%;
+  padding: 22px;
+  font-size: 22px;
+  border-radius: 16px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#startPay {
+  background: #2563eb;
+  color: white;
+}
+
+#confirm { background: #16a34a; }
+#cancel { background: #dc2626; }
+
+/* Camera */
+.qr-frame {
+  width: min(80vw, 280px);
+  height: min(80vw, 280px);
+  border: 4px solid white;
+  border-radius: 16px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* Text */
+p {
+  font-size: 18px;
+  opacity: 0.85;
+}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Drishti-Pay</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HOME -->
+    <section id="home" class="screen active">
+        <h1>Drishti-Pay</h1>
+        <button id="startPay">🎤 Start Voice Payment</button>
+        <p>Say “Pay” to begin</p>
+    </section>
+
+    <!-- SCAN -->
+    <section id="scan" class="screen">
+        <h2>Scan QR Code</h2>
+
+        <div class="qr-frame" aria-label="QR scanning area">
+            <video id="camera" autoplay playsinline></video>
+        </div>
+
+        <p id="scanText">Point camera at QR code</p>
+    </section>
+
+    <!-- QR Library -->
+    <script src="https://cdn.jsdelivr.net/npm/jsqr/dist/jsQR.js"></script>
+
+    <!-- VERIFY -->
+    <section id="verify" class="screen">
+        <h2>Verify Payment</h2>
+        <p><b>Merchant:</b> <span id="merchant">Starbucks</span></p>
+        <p><b>Amount:</b> ₹<span id="amount">500</span></p>
+
+        <button id="confirm">✔ Confirm</button>
+        <button id="cancel">✖ Cancel</button>
+    </section>
+
+    <!-- RESULT -->
+    <section id="result" class="screen">
+        <h1 id="resultTitle">Payment Successful</h1>
+        <button id="backHome">Back to Home</button>
+    </section>
+
+    <script src="app.js"></script>
+</body>
+</html>
